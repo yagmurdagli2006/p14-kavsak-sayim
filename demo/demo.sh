@@ -58,15 +58,16 @@ bekle
 adim "5) Video ve analiz yönetimi kuralları"
 istek "Aynı dosya ikinci kez → 200 ve aynı analiz kimliği" -H "$OP" -F "dosya=@$O/t1_tek_arac_A_B.json" "$B/api/kameralar/$K/analizler"
 istek "Biçimi bozuk iz dosyası → 422" -H "$OP" -F "dosya=@$O/bozuk_izler.json" "$B/api/kameralar/$K/analizler"
-printf 'AVI degil' > /tmp/demo.avi
-istek "MP4 olmayan video → 415" -H "$OP" -F "dosya=@/tmp/demo.avi;type=video/x-msvideo" "$B/api/kameralar/$K/analizler"
+printf 'AVI degil' > demo_gecici.avi
+istek "MP4 olmayan video → 415" -H "$OP" -F "dosya=@demo_gecici.avi;type=video/x-msvideo" "$B/api/kameralar/$K/analizler"
+rm -f demo_gecici.avi
 istek "Planlamacı dosya yükleyemez → 403" -H "$PL" -F "dosya=@$O/karisik_40_arac.json" "$B/api/kameralar/$K/analizler"
 bekle
 
 adim "6) Rapor (önbellekli) ve bildirimler"
 for i in 1 2; do
-  curl -s -o /dev/null -D /tmp/demo_basliklar -H "$PL" "$B/api/kameralar/$K/rapor"
-  printf "  Kamera raporu %s. çağrı: %s\n" "$i" "$(grep -i '^x-cache' /tmp/demo_basliklar | tr -d '\r')"
+  XC=$(curl -s -o /dev/null -D - -H "$PL" "$B/api/kameralar/$K/rapor" | grep -i '^x-cache' | tr -d '\r')
+  printf "  Kamera raporu %s. çağrı: %s\n" "$i" "$XC"
 done
 istek "Bildirimler" -H "$PL" "$B/api/bildirimler"
 
