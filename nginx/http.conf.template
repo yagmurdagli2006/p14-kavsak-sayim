@@ -1,0 +1,40 @@
+# HTTP (yerel geliştirme ya da alan adı olmayan sunucu). Dışarıya yalnızca nginx açıktır.
+resolver 127.0.0.11 valid=10s ipv6=off;
+
+server {
+    listen 80;
+    server_name _;
+    client_max_body_size 110m;   # uygulama 100 MB üstünü {"hata"} ile 413 reddeder
+
+    location /.well-known/acme-challenge/ { root /var/www/certbot; }
+    location = /nginx-saglik { access_log off; return 200 "ok\n"; }
+
+    error_page 413 = @cok_buyuk;
+    location @cok_buyuk {
+        default_type application/json;
+        return 413 '{"hata": "dosya en fazla 100 MB olabilir"}';
+    }
+    error_page 502 503 504 = @servis_yok;
+    location @servis_yok {
+        default_type application/json;
+        return 503 '{"hata": "servis geçici olarak kullanılamıyor"}';
+    }
+
+    location ~ ^/(api|saglik|canli) {
+        set $web_upstream http://web:8000;
+        proxy_pass $web_upstream;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_request_buffering off;
+        proxy_read_timeout 300s;
+        proxy_send_timeout 300s;
+    }
+
+    location / {
+        root /usr/share/nginx/html;
+        try_files $uri $uri/ /index.html;
+    }
+}
