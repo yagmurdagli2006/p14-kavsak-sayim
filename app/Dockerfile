@@ -14,9 +14,10 @@ COPY app/requirements.txt .
 RUN pip install -r requirements.txt
 COPY app/ .
 COPY --from=surum /SURUM /app/SURUM
-RUN useradd -u 1000 -m kavsak && mkdir -p /veri/medya && chown -R kavsak /veri && chmod +x /app/baslat.sh
+# Windows CRLF satır sonlarına karşı: betiği LF yap
+RUN sed -i "s/\r$//" /app/baslat.sh && useradd -u 1000 -m kavsak && mkdir -p /veri/medya && chown -R kavsak /veri && chmod +x /app/baslat.sh
 USER kavsak
 EXPOSE 8000
 HEALTHCHECK --interval=10s --timeout=4s --retries=6 --start-period=20s \
   CMD python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/canli',timeout=3)"
-CMD ["/app/baslat.sh"]
+CMD ["sh", "/app/baslat.sh"]

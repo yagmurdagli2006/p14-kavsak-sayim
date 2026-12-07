@@ -1,0 +1,6 @@
+# Windows'ta klonlanınca da satır sonları LF kalsın (Docker içinde çalışan betikler için)
+* text=auto eol=lf
+*.sh text eol=lf
+*.onnx binary
+*.mp4 binary
+*.jpg binary

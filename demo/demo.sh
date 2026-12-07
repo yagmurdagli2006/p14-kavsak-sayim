@@ -13,7 +13,10 @@ istek() { # açıklama, curl argümanları...
   cikti=$(curl -s -w $'\n%{http_code}' "$@"); kod="${cikti##*$'\n'}"; GOVDE="${cikti%$'\n'*}"
   printf "  %-58s HTTP %s  %s\n" "$aciklama" "$(renk "$kod")" "$(echo "$GOVDE" | head -c 110)"
 }
-json() { python3 -c "import sys,json;d=json.load(sys.stdin);print($1)"; }
+# Python gerektirmeden (Windows Git Bash'te de çalışsın) JSON alanı okuma
+token_al() { sed 's/.*"token":"\([^"]*\)".*/\1/'; }
+id_al() { sed 's/^{"id":\([0-9]*\).*/\1/'; }
+ozet_al() { echo "toplam=$(grep -o '"toplam":[0-9]*' | head -1 | cut -d: -f2)"; }
 bekle() { [ -n "${DEMO_BEKLEME:-}" ] && return; read -r -p $'\n  [Enter] devam…' _; }
 
 adim "1) Sağlık: veritabanı, Redis ve sürüm (commit SHA)"
@@ -22,15 +25,15 @@ istek "GET /saglik" "$B/saglik"
 adim "2) Kimlik doğrulama ve roller"
 istek "Token olmadan kamera listesi → 401" "$B/api/kameralar"
 istek "Operatör girişi" -H 'Content-Type: application/json' -d '{"kullanici_adi":"operator","parola":"Operator123!"}' "$B/api/auth/giris"
-OP="Authorization: Bearer $(echo "$GOVDE" | json "d['token']")"
+OP="Authorization: Bearer $(echo "$GOVDE" | token_al)"
 istek "Planlamacı girişi" -H 'Content-Type: application/json' -d '{"kullanici_adi":"planlamaci","parola":"Planlamaci123!"}' "$B/api/auth/giris"
-PL="Authorization: Bearer $(echo "$GOVDE" | json "d['token']")"
+PL="Authorization: Bearer $(echo "$GOVDE" | token_al)"
 bekle
 
 adim "3) Kamera ve sayım çizgisi (1280×720, çizgi y=400: üst A, alt B)"
 istek "Operatör kamera ekler → 201" -H "$OP" -H 'Content-Type: application/json' \
-  -d '{"ad":"Demo Kavşak","konum":"Ürgüp","genislik":1280,"yukseklik":720,"cizgi":{"x1":0,"y1":400,"x2":1280,"y2":400}}' "$B/api/kameralar"
-K=$(echo "$GOVDE" | json "d['id']")
+  -d '{"ad":"Demo Kavsak","konum":"Urgup","genislik":1280,"yukseklik":720,"cizgi":{"x1":0,"y1":400,"x2":1280,"y2":400}}' "$B/api/kameralar"
+K=$(echo "$GOVDE" | id_al)
 istek "Planlamacı kamerayı düzenleyemez → 403" -X PUT -H "$PL" -H 'Content-Type: application/json' -d '{"ad":"x"}' "$B/api/kameralar/$K"
 istek "Çizgi noktası görüntü dışında → 422" -H "$OP" -H 'Content-Type: application/json' \
   -d '{"ad":"x","konum":"y","genislik":1280,"yukseklik":720,"cizgi":{"x1":0,"y1":400,"x2":1500,"y2":400}}' "$B/api/kameralar"
@@ -40,15 +43,15 @@ bekle
 
 adim "4) Sayım kuralları (iz dosyasıyla)"
 istek "T1: A'dan B'ye geçen tek araç (yükleme → 202)" -H "$OP" -F "dosya=@$O/t1_tek_arac_A_B.json" "$B/api/kameralar/$K/analizler"
-A1=$(echo "$GOVDE" | json "d['id']")
+A1=$(echo "$GOVDE" | id_al)
 istek "T2: geçip geri dönen araç" -H "$OP" -F "dosya=@$O/t2_gecip_geri_donen.json" "$B/api/kameralar/$K/analizler"
-A2=$(echo "$GOVDE" | json "d['id']")
+A2=$(echo "$GOVDE" | id_al)
 istek "Çizgi üstünde zikzak yapan araç" -H "$OP" -F "dosya=@$O/cizgi_ustunde_zikzak.json" "$B/api/kameralar/$K/analizler"
-A3=$(echo "$GOVDE" | json "d['id']")
+A3=$(echo "$GOVDE" | id_al)
 sleep 2
 for a in $A1 $A2 $A3; do
   istek "Analiz $a raporu" -H "$OP" "$B/api/analizler/$a/rapor"
-  echo "      → toplam: $(echo "$GOVDE" | json "d['toplam'], d['yonler']" 2>/dev/null)"
+  echo "      → $(echo "$GOVDE" | ozet_al)  $(echo "$GOVDE" | grep -o '"yonler":{[^}]*}' | head -1)"
 done
 bekle
 
