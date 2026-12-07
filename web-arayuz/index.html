@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kavşak Araç Sayımı · P14</title>
+<style>
+:root{--bg:#0f1418;--panel:#161d23;--panel2:#1c252c;--line:#2a353e;--text:#e6edf3;--muted:#8b98a5;--acc:#3fb5a3;--warn:#e8b339;--err:#e5534b;--ok:#46c37b;--blue:#5b8def}
+*{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--text)}
+header{display:flex;align-items:center;gap:16px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--panel)}
+header h1{font-size:17px;margin:0}header .etiket{font-size:11px;background:var(--acc);color:#04201b;padding:2px 7px;border-radius:5px;font-weight:700}
+header .bosluk{flex:1}.saglik{font-size:12px;color:var(--muted)}.nokta{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--muted)}
+main{max-width:1280px;margin:0 auto;padding:18px;display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.kart{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px}.genis{grid-column:1/-1}
+h2{font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:8px}h2 small{color:var(--muted);font-weight:400}
+label{display:block;font-size:12px;color:var(--muted);margin:8px 0 4px}
+input,select{width:100%;padding:8px 10px;background:var(--panel2);border:1px solid var(--line);border-radius:7px;color:var(--text);font:inherit}
+button{padding:8px 14px;border:0;border-radius:7px;background:var(--acc);color:#04201b;font-weight:600;cursor:pointer;font:inherit;font-weight:600}
+button.ikincil{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button.kucuk{padding:4px 9px;font-size:12px}
+button:disabled{opacity:.5;cursor:default}.satir{display:flex;gap:8px;align-items:end}.satir>*{flex:1}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500}
+.rozet{display:inline-block;padding:2px 8px;border-radius:20px;font-size:12px;font-weight:600}
+.kuyrukta{background:#3b3420;color:var(--warn)}.isleniyor{background:#1e2b46;color:var(--blue)}.tamamlandi{background:#17352a;color:var(--ok)}.hata{background:#3d1d1c;color:var(--err)}
+.kod{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+.yanit{margin-top:10px;background:#0b1013;border:1px solid var(--line);border-radius:7px;padding:10px;white-space:pre-wrap;word-break:break-all;max-height:220px;overflow:auto}
+.durumkodu{font-weight:700;font-size:13px;padding:2px 8px;border-radius:5px}.k2{background:#17352a;color:var(--ok)}.k4{background:#3d1d1c;color:var(--err)}.k5{background:#3d1d1c;color:var(--err)}
+.ozet{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}.ozet div{background:var(--panel2);border-radius:8px;padding:10px}.ozet b{display:block;font-size:22px}.ozet span{color:var(--muted);font-size:12px}
+.cubuklar{display:flex;align-items:flex-end;gap:3px;height:140px;border-bottom:1px solid var(--line);padding-top:8px;overflow-x:auto}
+.cubuk{flex:1;min-width:16px;max-width:48px;display:flex;flex-direction:column-reverse;position:relative}.cubuk i{display:block}.cubuk .ab{background:var(--acc)}.cubuk .ba{background:var(--blue)}
+.cubuk:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:#000;padding:3px 6px;border-radius:4px;font-size:11px;white-space:nowrap}
+.gizli{display:none!important}.muted{color:var(--muted)}.uyari{color:var(--warn)}
+#tuval{max-width:100%;border-radius:8px;cursor:crosshair;background:#000;display:block;margin-top:8px}
+#onizlemeImg{width:100%;max-width:800px;border-radius:8px;margin-top:8px}
+.giris{max-width:360px;margin:60px auto}.lejant{display:flex;gap:14px;font-size:12px;color:var(--muted);margin-top:6px}.lejant i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+@media(max-width:900px){main{grid-template-columns:1fr}.ozet{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Kavşak Araç Sayımı</h1><span class="etiket">P14 · Grup 8</span>
+  <span class="bosluk"></span>
+  <span class="saglik" id="saglik"><span class="nokta"></span>sağlık…</span>
+  <a href="/api/docs" target="_blank" style="color:var(--acc);font-size:13px">API belgesi</a>
+  <span id="kullaniciBilgi" class="muted"></span>
+  <button class="ikincil kucuk gizli" id="cikisBtn">Çıkış</button>
+</header>
+
+<section id="girisEkrani" class="kart giris">
+  <h2>Giriş</h2>
+  <label>Kullanıcı adı</label><input id="gKullanici" value="operator" autocomplete="username">
+  <label>Parola</label><input id="gParola" type="password" value="" autocomplete="current-password">
+  <div style="margin-top:12px"><button id="girisBtn">Giriş yap</button></div>
+  <div id="girisYanit"></div>
+  <p class="muted" style="font-size:12px">Roller: <b>operator</b> (kamera, yükleme), <b>planlamaci</b> (yalnızca rapor), <b>yonetici</b>.</p>
+</section>
+
+<main id="uygulama" class="gizli">
+  <!-- Yükleme -->
+  <section class="kart">
+    <h2>Video ya da iz dosyası yükle <small>MP4 ≤100 MB · izler.json</small></h2>
+    <label>Kamera</label><select id="yKamera"></select>
+    <label>Dosya</label><input id="yDosya" type="file" accept=".mp4,.json,.jsonl,video/*,application/json">
+    <label>Video başlangıç zamanı (isteğe bağlı)</label><input id="yZaman" type="datetime-local" step="1">
+    <div style="margin-top:12px"><button id="yukleBtn">Yükle</button></div>
+    <div id="yukleYanit"></div>
+  </section>
+
+  <!-- Kamera -->
+  <section class="kart">
+    <h2>Kamera ve sayım çizgisi</h2>
+    <div class="satir"><div><label>Ad</label><input id="kAd" placeholder="Kavşak-1 Kuzey"></div><div><label>Konum</label><input id="kKonum" placeholder="Ürgüp"></div></div>
+    <label>Kare almak için bir video seçin, sonra görüntüde iki noktaya tıklayın</label>
+    <input id="kVideo" type="file" accept="video/mp4,video/*">
+    <canvas id="tuval" width="640" height="360" class="gizli"></canvas>
+    <div class="satir">
+      <div><label>Genişlik</label><input id="kW" type="number" value="1280"></div><div><label>Yükseklik</label><input id="kH" type="number" value="720"></div>
+      <div><label>x1</label><input id="kx1" type="number" value="0"></div><div><label>y1</label><input id="ky1" type="number" value="400"></div>
+      <div><label>x2</label><input id="kx2" type="number" value="1280"></div><div><label>y2</label><input id="ky2" type="number" value="400"></div>
+    </div>
+    <div class="satir" style="margin-top:12px">
+      <button id="kameraEkleBtn">Yeni kamera ekle</button>
+      <button id="kameraGuncelleBtn" class="ikincil">Seçili kamerayı güncelle</button>
+    </div>
+    <p class="muted" style="font-size:12px;margin-bottom:0">Çizgi 1→2 yönünde ilerlerken <b>sol taraf A</b>, <b>sağ taraf B</b>'dir.</p>
+    <div id="kameraYanit"></div>
+  </section>
+
+  <!-- Analizler -->
+  <section class="kart genis">
+    <h2>Analizler <small>2 sn'de bir yenilenir · kuyrukta → işleniyor → tamamlandı</small></h2>
+    <table><thead><tr><th>#</th><th>Kamera</th><th>Dosya</th><th>Tür</th><th>Durum</th><th>Araç</th><th>Süre</th><th></th></tr></thead><tbody id="analizTablo"></tbody></table>
+    <div id="analizDetay"></div>
+  </section>
+
+  <!-- Rapor -->
+  <section class="kart genis">
+    <h2>Kamera raporu <small>5 dakikalık dilimler</small> <span id="xcache"></span></h2>
+    <div class="satir" style="max-width:640px"><div><label>Kamera</label><select id="rKamera"></select></div><div><label>Tarih</label><input id="rTarih" type="date"></div><div><button id="raporBtn">Raporu getir</button></div></div>
+    <div id="raporIcerik" style="margin-top:14px"></div>
+  </section>
+
+  <!-- Bildirimler -->
+  <section class="kart genis">
+    <h2>Yoğunluk bildirimleri <small>dilimdeki sayım eşiği aşınca, dilim başına bir kez</small></h2>
+    <table><thead><tr><th>#</th><th>Kamera</th><th>Dilim</th><th>Sayım / eşik</th><th>Mesaj</th></tr></thead><tbody id="bildirimTablo"></tbody></table>
+  </section>
+</main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+let token = sessionStorage.getItem("token") || null;
+let kullanici = JSON.parse(sessionStorage.getItem("kullanici") || "null");
+let kameralar = [];
+
+function kodRozet(k) { return `<span class="durumkodu k${String(k)[0]}">HTTP ${k}</span>`; }
+function yanitGoster(el, kod, govde) {
+  el.innerHTML = `<div style="margin-top:10px">${kodRozet(kod)}</div><div class="yanit kod">${escape(JSON.stringify(govde, null, 2))}</div>`;
+}
+function escape(s) { return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function tarihSaat(s) { if (!s) return "–"; const d = new Date(s); return d.toLocaleString("tr-TR", {dateStyle: "short", timeStyle: "medium"}); }
+
+async function api(yol, secenek = {}) {
+  const h = Object.assign({}, secenek.headers || {});
+  if (token) h["Authorization"] = "Bearer " + token;
+  const y = await fetch(yol, Object.assign({}, secenek, {headers: h}));
+  let govde = null;
+  const tur = y.headers.get("content-type") || "";
+  if (tur.includes("json")) govde = await y.json(); else govde = await y.text();
+  if (y.status === 401 && token && !yol.includes("/auth/giris")) { cikis(); }
+  return {kod: y.status, govde, basliklar: y.headers};
+}
+
+async function saglik() {
+  try {
+    const y = await fetch("/saglik"); const d = await y.json();
+    const renk = y.status === 200 ? "var(--ok)" : "var(--err)";
+    $("#saglik").innerHTML = `<span class="nokta" style="background:${renk}"></span>vt: ${d.veritabani} · redis: ${d.redis} · sürüm <span class="kod">${(d.surum || "").slice(0, 7)}</span>`;
+  } catch { $("#saglik").innerHTML = `<span class="nokta" style="background:var(--err)"></span>erişilemiyor`; }
+}
+
+async function giris() {
+  const r = await api("/api/auth/giris", {method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({kullanici_adi: $("#gKullanici").value, parola: $("#gParola").value})});
+  if (r.kod !== 200) return yanitGoster($("#girisYanit"), r.kod, r.govde);
+  token = r.govde.token; kullanici = r.govde.kullanici;
+  sessionStorage.setItem("token", token); sessionStorage.setItem("kullanici", JSON.stringify(kullanici));
+  basla();
+}
+function cikis() { token = null; kullanici = null; sessionStorage.clear(); $("#uygulama").classList.add("gizli"); $("#girisEkrani").classList.remove("gizli"); $("#cikisBtn").classList.add("gizli"); $("#kullaniciBilgi").textContent = ""; }
+
+async function kameralariYukle() {
+  const r = await api("/api/kameralar?boyut=100");
+  if (r.kod !== 200) return;
+  kameralar = r.govde.ogeler;
+  const secenekler = kameralar.map(k => `<option value="${k.id}">#${k.id} · ${escape(k.ad)} (${k.genislik}×${k.yukseklik})</option>`).join("");
+  for (const s of ["#yKamera", "#rKamera"]) { const onceki = $(s).value; $(s).innerHTML = secenekler; if (onceki) $(s).value = onceki; }
+}
+
+async function analizleriYukle() {
+  const r = await api("/api/analizler?boyut=15");
+  if (r.kod !== 200) return;
+  $("#analizTablo").innerHTML = r.govde.ogeler.map(a => {
+    const sure = a.baslama && a.bitis ? ((new Date(a.bitis) - new Date(a.baslama)) / 1000).toFixed(1) + " sn" : "–";
+    return `<tr><td>${a.id}</td><td>${a.kamera_id}</td><td class="kod">${escape(a.dosya_adi)}</td><td>${a.tur}${a.vision_modu ? " · " + a.vision_modu : ""}</td>
+      <td><span class="rozet ${a.durum}">${a.durum}</span>${a.hata_mesaji ? ` <span class="muted" title="${escape(a.hata_mesaji)}">ⓘ</span>` : ""}</td>
+      <td><b>${a.toplam_arac ?? "–"}</b>${a.iz_sayisi != null ? ` <span class="muted">/ ${a.iz_sayisi} iz</span>` : ""}</td><td>${sure}</td>
+      <td><button class="ikincil kucuk" onclick="analizRaporu(${a.id})">Rapor</button> <button class="ikincil kucuk" onclick="onizleme(${a.id})">Önizleme</button></td></tr>`;
+  }).join("") || `<tr><td colspan="8" class="muted">Henüz analiz yok</td></tr>`;
+}
+
+async function analizRaporu(id) {
+  const r = await api(`/api/analizler/${id}/rapor`);
+  if (r.kod !== 200) return yanitGoster($("#analizDetay"), r.kod, r.govde);
+  const d = r.govde;
+  $("#analizDetay").innerHTML = `<h2 style="margin-top:16px">Analiz #${id} raporu ${kodRozet(r.kod)} <span class="rozet isleniyor">X-Cache: ${r.basliklar.get("X-Cache")}</span></h2>` + ozetHtml(d) + dilimHtml(d.dilimler);
+}
+
+async function onizleme(id) {
+  const y = await fetch(`/api/analizler/${id}/onizleme`, {headers: {Authorization: "Bearer " + token}});
+  if (y.status !== 200) return yanitGoster($("#analizDetay"), y.status, await y.json());
+  const url = URL.createObjectURL(await y.blob());
+  $("#analizDetay").innerHTML = `<h2 style="margin-top:16px">Analiz #${id} önizleme karesi <a download="analiz-${id}.jpg" href="${url}" style="color:var(--acc);font-size:12px">indir</a></h2><img id="onizlemeImg" src="${url}">`;
+}
+
+function ozetHtml(d) {
+  const turler = Object.entries(d.turler || {}).map(([t, n]) => `${t}: <b>${n}</b>`).join(" · ") || "–";
+  const ey = d.en_yogun_saat;
+  return `<div class="ozet"><div><span>Toplam araç</span><b>${d.toplam}</b></div><div><span>A→B</span><b>${d.yonler["A→B"]}</b></div><div><span>B→A</span><b>${d.yonler["B→A"]}</b></div>
+    <div><span>En yoğun saat</span><b>${ey ? ey.saat : "–"}</b><span>${ey ? ey.tarih + " · " + ey.arac_sayisi + " araç" : ""}</span></div></div><div class="muted" style="margin-bottom:10px">Türler: ${turler}</div>`;
+}
+
+function dilimHtml(dilimler) {
+  if (!dilimler || !dilimler.length) return `<p class="muted">Dilim yok</p>`;
+  const enCok = Math.max(...dilimler.map(d => d.toplam), 1);
+  const cubuk = dilimler.map(d => {
+    const saat = new Date(d.baslangic).toLocaleTimeString("tr-TR", {hour: "2-digit", minute: "2-digit"});
+    return `<div class="cubuk" data-t="${saat} · ${d.toplam} araç (A→B ${d.yonler["A→B"]}, B→A ${d.yonler["B→A"]})"><i class="ab" style="height:${d.yonler["A→B"] / enCok * 130}px"></i><i class="ba" style="height:${d.yonler["B→A"] / enCok * 130}px"></i></div>`;
+  }).join("");
+  const satirlar = dilimler.map(d => {
+    const tur = Object.entries(d.tur_yon).map(([t, y]) => `${t} ${y["A→B"]}/${y["B→A"]}`).join(", ");
+    return `<tr><td>${tarihSaat(d.baslangic)}</td><td><b>${d.toplam}</b></td><td>${d.yonler["A→B"]}</td><td>${d.yonler["B→A"]}</td><td class="muted">${tur}</td></tr>`;
+  }).join("");
+  return `<div class="cubuklar">${cubuk}</div><div class="lejant"><span><i style="background:var(--acc)"></i>A→B</span><span><i style="background:var(--blue)"></i>B→A</span></div>
+    <table style="margin-top:10px"><thead><tr><th>Dilim başlangıcı</th><th>Toplam</th><th>A→B</th><th>B→A</th><th>Tür (A→B / B→A)</th></tr></thead><tbody>${satirlar}</tbody></table>`;
+}
+
+async function kameraRaporu() {
+  const id = $("#rKamera").value; const tarih = $("#rTarih").value;
+  const r = await api(`/api/kameralar/${id}/rapor${tarih ? "?tarih=" + tarih : ""}`);
+  $("#xcache").innerHTML = r.basliklar.get("X-Cache") ? `<span class="rozet ${r.basliklar.get("X-Cache") === "HIT" ? "tamamlandi" : "kuyrukta"}">X-Cache: ${r.basliklar.get("X-Cache")}</span>` : "";
+  if (r.kod !== 200) return yanitGoster($("#raporIcerik"), r.kod, r.govde);
+  $("#raporIcerik").innerHTML = ozetHtml(r.govde) + dilimHtml(r.govde.dilimler);
+}
+
+async function bildirimleriYukle() {
+  const r = await api("/api/bildirimler?boyut=20");
+  if (r.kod !== 200) return;
+  $("#bildirimTablo").innerHTML = r.govde.ogeler.map(b => `<tr><td>${b.id}</td><td>${b.kamera_id}</td><td>${tarihSaat(b.dilim_baslangic)}</td><td><b class="uyari">${b.sayim}</b> / ${b.esik}</td><td>${escape(b.mesaj)}</td></tr>`).join("")
+    || `<tr><td colspan="5" class="muted">Bildirim yok</td></tr>`;
+}
+
+async function yukle() {
+  const f = $("#yDosya").files[0];
+  if (!f) return yanitGoster($("#yukleYanit"), 0, {hata: "dosya seçin"});
+  const fd = new FormData(); fd.append("dosya", f);
+  if ($("#yZaman").value) fd.append("baslangic_zamani", $("#yZaman").value);
+  $("#yukleBtn").disabled = true; $("#yukleYanit").innerHTML = `<p class="muted">Yükleniyor…</p>`;
+  try {
+    const r = await api(`/api/kameralar/${$("#yKamera").value}/analizler`, {method: "POST", body: fd});
+    yanitGoster($("#yukleYanit"), r.kod, r.govde);
+    analizleriYukle();
+  } finally { $("#yukleBtn").disabled = false; }
+}
+
+function kameraGovdesi() {
+  const n = (s) => Number($(s).value);
+  return {ad: $("#kAd").value || "Kamera", konum: $("#kKonum").value || "-", genislik: n("#kW"), yukseklik: n("#kH"),
+    cizgi: {x1: n("#kx1"), y1: n("#ky1"), x2: n("#kx2"), y2: n("#ky2")}};
+}
+async function kameraEkle() {
+  const r = await api("/api/kameralar", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(kameraGovdesi())});
+  yanitGoster($("#kameraYanit"), r.kod, r.govde);
+  if (r.kod === 201) { await kameralariYukle(); $("#yKamera").value = r.govde.id; $("#rKamera").value = r.govde.id; }
+}
+async function kameraGuncelle() {
+  const govde = kameraGovdesi(); if (!$("#kAd").value) delete govde.ad; if (!$("#kKonum").value) delete govde.konum;
+  const r = await api(`/api/kameralar/${$("#yKamera").value}`, {method: "PUT", headers: {"Content-Type": "application/json"}, body: JSON.stringify(govde)});
+  yanitGoster($("#kameraYanit"), r.kod, r.govde); kameralariYukle();
+}
+
+// --- Sayım çizgisini video karesi üzerinde çizme ---
+let kare = null, noktalar = [];
+function tuvaliCiz() {
+  const c = $("#tuval"), x = c.getContext("2d");
+  if (kare) x.drawImage(kare, 0, 0, c.width, c.height);
+  const W = Number($("#kW").value), H = Number($("#kH").value), sx = c.width / W, sy = c.height / H;
+  const p = [[+$("#kx1").value, +$("#ky1").value], [+$("#kx2").value, +$("#ky2").value]];
+  x.strokeStyle = "#ffe600"; x.lineWidth = 3; x.beginPath(); x.moveTo(p[0][0] * sx, p[0][1] * sy); x.lineTo(p[1][0] * sx, p[1][1] * sy); x.stroke();
+  const dx = (p[1][0] - p[0][0]) * sx, dy = (p[1][1] - p[0][1]) * sy, u = Math.hypot(dx, dy) || 1, nx = dy / u, ny = -dx / u;
+  const mx = (p[0][0] + p[1][0]) / 2 * sx, my = (p[0][1] + p[1][1]) / 2 * sy;
+  x.font = "bold 22px system-ui"; x.fillStyle = "#ffe600"; x.fillText("A", mx + nx * 26 - 7, my + ny * 26 + 8); x.fillText("B", mx - nx * 26 - 7, my - ny * 26 + 8);
+  x.fillText("1", p[0][0] * sx + 6, p[0][1] * sy - 6); x.fillText("2", p[1][0] * sx + 6, p[1][1] * sy - 6);
+}
+$("#kVideo").addEventListener("change", () => {
+  const f = $("#kVideo").files[0]; if (!f) return;
+  const v = document.createElement("video"); v.muted = true; v.src = URL.createObjectURL(f);
+  v.addEventListener("loadedmetadata", () => { v.currentTime = Math.min(1, v.duration / 2); });
+  v.addEventListener("seeked", () => {
+    $("#kW").value = v.videoWidth; $("#kH").value = v.videoHeight;
+    const c = $("#tuval"); c.width = 640; c.height = Math.round(640 * v.videoHeight / v.videoWidth);
+    const t = document.createElement("canvas"); t.width = v.videoWidth; t.height = v.videoHeight; t.getContext("2d").drawImage(v, 0, 0);
+    kare = t; c.classList.remove("gizli"); noktalar = [];
+    $("#kx1").value = 0; $("#ky1").value = Math.round(v.videoHeight * 0.6); $("#kx2").value = v.videoWidth; $("#ky2").value = Math.round(v.videoHeight * 0.6);
+    tuvaliCiz();
+  }, {once: true});
+});
+$("#tuval").addEventListener("click", (e) => {
+  const c = $("#tuval"), r = c.getBoundingClientRect();
+  const W = Number($("#kW").value), H = Number($("#kH").value);
+  const x = Math.round((e.clientX - r.left) / r.width * W), y = Math.round((e.clientY - r.top) / r.height * H);
+  noktalar.push([x, y]); if (noktalar.length > 2) noktalar = [[x, y]];
+  if (noktalar.length === 1) { $("#kx1").value = x; $("#ky1").value = y; } else { $("#kx2").value = x; $("#ky2").value = y; }
+  tuvaliCiz();
+});
+for (const s of ["#kx1", "#ky1", "#kx2", "#ky2"]) $(s).addEventListener("input", () => kare && tuvaliCiz());
+
+// --- Başlat ---
+let zamanlayici = null;
+async function basla() {
+  $("#girisEkrani").classList.add("gizli"); $("#uygulama").classList.remove("gizli"); $("#cikisBtn").classList.remove("gizli");
+  $("#kullaniciBilgi").innerHTML = `<b>${escape(kullanici.kullanici_adi)}</b> · ${kullanici.rol}`;
+  await kameralariYukle(); analizleriYukle(); bildirimleriYukle();
+  clearInterval(zamanlayici); zamanlayici = setInterval(() => { if (token) { analizleriYukle(); bildirimleriYukle(); } }, 2000);
+}
+$("#girisBtn").onclick = giris; $("#gParola").addEventListener("keydown", e => e.key === "Enter" && giris());
+$("#cikisBtn").onclick = cikis; $("#yukleBtn").onclick = yukle; $("#raporBtn").onclick = kameraRaporu;
+$("#kameraEkleBtn").onclick = kameraEkle; $("#kameraGuncelleBtn").onclick = kameraGuncelle;
+saglik(); setInterval(saglik, 5000);
+if (token && kullanici) basla();
+</script>
+</body>
+</html>
