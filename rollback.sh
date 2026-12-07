@@ -17,5 +17,6 @@ else
 fi
 rm -f .env.bak
 docker compose pull web worker vision 2>/dev/null || echo "Uyarı: imaj çekilemedi, yerel imaj kullanılacak"
-docker compose up -d --no-build --remove-orphans
+# İmaj yerelde varsa o kullanılır, yoksa (ör. GHCR erişimi olmayan yerel sunucu) derlenir
+docker compose up -d --remove-orphans
 echo "Sürüm ${ETIKET} etiketine döndürüldü. Birkaç saniye sonra: curl -s localhost/saglik"
