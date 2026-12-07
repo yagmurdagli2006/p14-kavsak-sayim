@@ -1,0 +1,1 @@
+Yerelde HTTPS sertifikası yoksa bu boş klasör nginx'e bağlanır. Sunucuda SERTIFIKA_DIZINI=/etc/letsencrypt kullanılır.
