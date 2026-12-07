@@ -1,0 +1,51 @@
+name: CI
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_call:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: kavsak
+          POSTGRES_PASSWORD: kavsak
+          POSTGRES_DB: kavsak_test
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U kavsak" --health-interval 5s --health-timeout 3s --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+        options: --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 3s --health-retries 10
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: app/requirements.txt
+      - run: pip install -r requirements.txt pytest
+      - name: Testler (VISION_MODU=sahte)
+        run: pytest -q
+        env:
+          DATABASE_URL: postgresql+psycopg://kavsak:kavsak@127.0.0.1:5432/kavsak_test
+          REDIS_URL: redis://127.0.0.1:6379/15
+
+  docker-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Web imajı derlenir
+        run: docker build -f app/Dockerfile -t kavsak-web:ci .
+      - name: Web imajında OpenCV ya da model yok
+        run: |
+          ! docker run --rm kavsak-web:ci python -c "import cv2"
+          ! docker run --rm kavsak-web:ci sh -c "find / -name '*.onnx' 2>/dev/null | grep -q ."
