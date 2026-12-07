@@ -74,3 +74,19 @@ jobs:
             cd ${{ secrets.SUNUCU_DIZINI || '~/kavsak' }}
             echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
             bash deploy.sh ${{ github.sha }}
+
+  dagit-yerel:
+    # Yerel sunucu: Settings > Variables: YEREL_SUNUCU = true ve bu depoya bagli self-hosted runner
+    needs: imajlar
+    runs-on: self-hosted
+    if: ${{ vars.YEREL_SUNUCU == 'true' }}
+    steps:
+      - name: Yerel sunucuya dağıt (self-hosted runner)
+        shell: bash
+        env:
+          DEPO_DIZINI: ${{ vars.DEPO_DIZINI }}
+        run: |
+          set -e
+          cd "${DEPO_DIZINI:-$USERPROFILE/Documents/p14-kavsak-sayim}"
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          bash deploy.sh ${{ github.sha }}
