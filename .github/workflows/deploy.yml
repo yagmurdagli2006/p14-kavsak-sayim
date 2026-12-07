@@ -76,18 +76,20 @@ jobs:
             bash deploy.sh ${{ github.sha }}
 
   dagit-yerel:
-    # Yerel sunucu: Settings > Variables: YEREL_SUNUCU = true ve bu depoya bagli self-hosted runner
+    # Yerel sunucu: Settings > Variables: YEREL_SUNUCU = true ve bu depoya bagli self-hosted runner (Windows)
     needs: imajlar
     runs-on: self-hosted
     if: ${{ vars.YEREL_SUNUCU == 'true' }}
     steps:
       - name: Yerel sunucuya dağıt (self-hosted runner)
-        # Windows'ta 'bash' WSL'i çağırır; Git Bash açıkça kullanılır
-        shell: '"C:\Program Files\Git\bin\bash.exe" --noprofile --norc -eo pipefail {0}'
+        shell: powershell
         env:
           DEPO_DIZINI: ${{ vars.DEPO_DIZINI }}
+          GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          set -e
-          cd "${DEPO_DIZINI:-$USERPROFILE/Documents/p14-kavsak-sayim}"
-          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-          bash deploy.sh ${{ github.sha }}
+          $d = if ($env:DEPO_DIZINI) { $env:DEPO_DIZINI } else { Join-Path $env:USERPROFILE "Documents\p14-kavsak-sayim" }
+          Set-Location $d
+          $env:GHCR_TOKEN | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & "C:\Program Files\Git\bin\bash.exe" deploy.sh "${{ github.sha }}"
+          exit $LASTEXITCODE
