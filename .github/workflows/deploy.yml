@@ -87,9 +87,10 @@ jobs:
           DEPO_DIZINI: ${{ vars.DEPO_DIZINI }}
           GHCR_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          $ErrorActionPreference = "Continue"
           $d = if ($env:DEPO_DIZINI) { $env:DEPO_DIZINI } else { Join-Path $env:USERPROFILE "Documents\p14-kavsak-sayim" }
           Set-Location $d
           $env:GHCR_TOKEN | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($LASTEXITCODE -ne 0) { Write-Host "GHCR girisi olmadi; imajlar yerelde derlenecek" }
           & "C:\Program Files\Git\bin\bash.exe" deploy.sh "${{ github.sha }}"
           exit $LASTEXITCODE
