@@ -144,7 +144,7 @@ Bütün yanıtlar JSON'dur. Hatalar `{"hata": "açıklama"}` biçimindedir. List
 | GET | `/api/kameralar/{id}/rapor?tarih=YYYY-AA-GG` | hepsi | **Önbellekli rapor** (`X-Cache: HIT/MISS`) |
 | POST | `/api/kameralar/{id}/analizler` | operator, yonetici | MP4 ya da izler.json yükleme → **202** (aynı dosya → **200**) |
 | GET | `/api/analizler` | hepsi | Analiz listesi (`kamera_id`, `durum` ile süzülebilir) |
-| GET | `/api/analizler/{id}` | hepsi | Durum: `kuyrukta → isleniyor → tamamlandi | hata` |
+| GET | `/api/analizler/{id}` | hepsi | Durum: `kuyrukta → isleniyor → tamamlandi` ya da `hata` |
 | GET | `/api/analizler/{id}/rapor` | hepsi | Analiz raporu. Tamamlanmamışsa **409** |
 | GET | `/api/analizler/{id}/onizleme` | hepsi | Sayım çizgisi ve iz kimlikleri çizilmiş JPEG |
 | GET | `/api/bildirimler` | hepsi | Yoğun trafik bildirimleri |
@@ -159,7 +159,7 @@ curl -s localhost/api/analizler/1/rapor -H "Authorization: Bearer $TOKEN"
 # {"toplam":1,"yonler":{"A→B":1,"B→A":0}, ...}
 ```
 
-Bütün ana akışları ve hata kodlarını gösteren betik: `./demo/demo.sh http://localhost`
+Bütün ana akışları ve hata kodlarını gösteren betik: `bash demo/demo.sh http://localhost`
 
 ---
 
@@ -248,10 +248,12 @@ Bütün ana akışları ve hata kodlarını gösteren betik: `./demo/demo.sh htt
 
 ## 8. Yedekleme
 
+Betikler `bash` ile çalıştırılır (`./yedekle.sh` biçimi için önce `chmod +x *.sh` gerekir).
+
 ```bash
-./yedekle.sh                      # yedekler/yedek_YYYYMMDD_HHMMSS.dump (pg_dump -Fc)
-./geri_yukle.sh                   # en son yedeği geri yükler
-./geri_yukle.sh yedekler/yedek_20261224_100000.dump
+bash yedekle.sh                   # yedekler/yedek_YYYYMMDD_HHMMSS.dump (pg_dump -Fc)
+bash geri_yukle.sh                # en son yedeği geri yükler
+bash geri_yukle.sh yedekler/yedek_20261224_100000.dump
 ```
 
 ---
@@ -283,12 +285,14 @@ Depo → **Settings → Secrets and variables → Actions** altına şunları ek
 | `SUNUCU_SSH_ANAHTARI` | Bu kullanıcının özel SSH anahtarı. Açık anahtar sunucuda `~/.ssh/authorized_keys` dosyasında olmalı |
 | `SUNUCU_DIZINI` | (isteğe bağlı) Depo dizini. Varsayılanı `~/kavsak` |
 
-**CD akışı** (`.github/workflows/deploy.yml`): main'e push ya da PR merge edildiğinde testler çalışır. Sonra web ve vision imajları `ghcr.io/<kullanici>/kavsak-web:<commit SHA>` etiketiyle GHCR'ye gönderilir. Ardından SSH ile sunucuda `./deploy.sh <SHA>` çalışır. Bu betik `.env`'deki `IMAGE_TAG`'ı yeni SHA yapar, imajları çeker ve servisleri yeniden başlatır. `/saglik` yanıtındaki `surum` yeni SHA'yı gösterir.
+Aynı sayfanın **Variables** sekmesine `SUNUCU_HAZIR` = `true` ekleyin. Bu değişken yokken CD imajları derleyip GHCR'ye gönderir ama sunucuya dağıtım adımını atlar.
+
+**CD akışı** (`.github/workflows/deploy.yml`): main'e push ya da PR merge edildiğinde testler çalışır. Sonra web ve vision imajları `ghcr.io/<kullanici>/kavsak-web:<commit SHA>` etiketiyle GHCR'ye gönderilir. Ardından SSH ile sunucuda `bash deploy.sh <SHA>` çalışır. Bu betik `.env`'deki `IMAGE_TAG`'ı yeni SHA yapar, imajları çeker ve servisleri yeniden başlatır. `/saglik` yanıtındaki `surum` yeni SHA'yı gösterir.
 
 ### 9.3 Önceki sürüme dönüş
 
 ```bash
-./rollback.sh <önceki commit SHA>      # ör. ./rollback.sh 3f9c2ab4e1...
+bash rollback.sh <önceki commit SHA>   # ör. bash rollback.sh 3f9c2ab4e1...
 curl -s localhost/saglik               # surum önceki SHA
 ```
 
