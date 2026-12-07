@@ -1,0 +1,1686 @@
+{
+ "baslangic_zamani": "2026-12-24T10:00:00+03:00",
+ "fps": 25,
+ "izler": [
+  {
+   "kare": 90,
+   "iz_kimligi": 1,
+   "arac_turu": "otomobil",
+   "x": 763,
+   "y": 250
+  },
+  {
+   "kare": 95,
+   "iz_kimligi": 1,
+   "arac_turu": "otomobil",
+   "x": 763,
+   "y": 310
+  },
+  {
+   "kare": 100,
+   "iz_kimligi": 1,
+   "arac_turu": "otomobil",
+   "x": 763,
+   "y": 370
+  },
+  {
+   "kare": 105,
+   "iz_kimligi": 1,
+   "arac_turu": "otomobil",
+   "x": 763,
+   "y": 430
+  },
+  {
+   "kare": 110,
+   "iz_kimligi": 1,
+   "arac_turu": "otomobil",
+   "x": 763,
+   "y": 490
+  },
+  {
+   "kare": 115,
+   "iz_kimligi": 1,
+   "arac_turu": "otomobil",
+   "x": 763,
+   "y": 550
+  },
+  {
+   "kare": 180,
+   "iz_kimligi": 2,
+   "arac_turu": "otomobil",
+   "x": 908,
+   "y": 250
+  },
+  {
+   "kare": 185,
+   "iz_kimligi": 2,
+   "arac_turu": "otomobil",
+   "x": 908,
+   "y": 310
+  },
+  {
+   "kare": 190,
+   "iz_kimligi": 2,
+   "arac_turu": "otomobil",
+   "x": 908,
+   "y": 370
+  },
+  {
+   "kare": 195,
+   "iz_kimligi": 2,
+   "arac_turu": "otomobil",
+   "x": 908,
+   "y": 430
+  },
+  {
+   "kare": 200,
+   "iz_kimligi": 2,
+   "arac_turu": "otomobil",
+   "x": 908,
+   "y": 490
+  },
+  {
+   "kare": 205,
+   "iz_kimligi": 2,
+   "arac_turu": "otomobil",
+   "x": 908,
+   "y": 550
+  },
+  {
+   "kare": 270,
+   "iz_kimligi": 3,
+   "arac_turu": "motosiklet",
+   "x": 248,
+   "y": 610
+  },
+  {
+   "kare": 275,
+   "iz_kimligi": 3,
+   "arac_turu": "motosiklet",
+   "x": 248,
+   "y": 550
+  },
+  {
+   "kare": 280,
+   "iz_kimligi": 3,
+   "arac_turu": "motosiklet",
+   "x": 248,
+   "y": 490
+  },
+  {
+   "kare": 285,
+   "iz_kimligi": 3,
+   "arac_turu": "motosiklet",
+   "x": 248,
+   "y": 430
+  },
+  {
+   "kare": 290,
+   "iz_kimligi": 3,
+   "arac_turu": "motosiklet",
+   "x": 248,
+   "y": 370
+  },
+  {
+   "kare": 295,
+   "iz_kimligi": 3,
+   "arac_turu": "motosiklet",
+   "x": 248,
+   "y": 310
+  },
+  {
+   "kare": 360,
+   "iz_kimligi": 4,
+   "arac_turu": "otomobil",
+   "x": 292,
+   "y": 250
+  },
+  {
+   "kare": 365,
+   "iz_kimligi": 4,
+   "arac_turu": "otomobil",
+   "x": 292,
+   "y": 310
+  },
+  {
+   "kare": 370,
+   "iz_kimligi": 4,
+   "arac_turu": "otomobil",
+   "x": 292,
+   "y": 370
+  },
+  {
+   "kare": 375,
+   "iz_kimligi": 4,
+   "arac_turu": "otomobil",
+   "x": 292,
+   "y": 430
+  },
+  {
+   "kare": 380,
+   "iz_kimligi": 4,
+   "arac_turu": "otomobil",
+   "x": 292,
+   "y": 490
+  },
+  {
+   "kare": 385,
+   "iz_kimligi": 4,
+   "arac_turu": "otomobil",
+   "x": 292,
+   "y": 550
+  },
+  {
+   "kare": 450,
+   "iz_kimligi": 5,
+   "arac_turu": "motosiklet",
+   "x": 218,
+   "y": 250
+  },
+  {
+   "kare": 455,
+   "iz_kimligi": 5,
+   "arac_turu": "motosiklet",
+   "x": 218,
+   "y": 310
+  },
+  {
+   "kare": 460,
+   "iz_kimligi": 5,
+   "arac_turu": "motosiklet",
+   "x": 218,
+   "y": 370
+  },
+  {
+   "kare": 465,
+   "iz_kimligi": 5,
+   "arac_turu": "motosiklet",
+   "x": 218,
+   "y": 430
+  },
+  {
+   "kare": 470,
+   "iz_kimligi": 5,
+   "arac_turu": "motosiklet",
+   "x": 218,
+   "y": 490
+  },
+  {
+   "kare": 475,
+   "iz_kimligi": 5,
+   "arac_turu": "motosiklet",
+   "x": 218,
+   "y": 550
+  },
+  {
+   "kare": 540,
+   "iz_kimligi": 6,
+   "arac_turu": "otomobil",
+   "x": 539,
+   "y": 610
+  },
+  {
+   "kare": 545,
+   "iz_kimligi": 6,
+   "arac_turu": "otomobil",
+   "x": 539,
+   "y": 550
+  },
+  {
+   "kare": 550,
+   "iz_kimligi": 6,
+   "arac_turu": "otomobil",
+   "x": 539,
+   "y": 490
+  },
+  {
+   "kare": 555,
+   "iz_kimligi": 6,
+   "arac_turu": "otomobil",
+   "x": 539,
+   "y": 430
+  },
+  {
+   "kare": 560,
+   "iz_kimligi": 6,
+   "arac_turu": "otomobil",
+   "x": 539,
+   "y": 370
+  },
+  {
+   "kare": 565,
+   "iz_kimligi": 6,
+   "arac_turu": "otomobil",
+   "x": 539,
+   "y": 310
+  },
+  {
+   "kare": 630,
+   "iz_kimligi": 7,
+   "arac_turu": "kamyon",
+   "x": 276,
+   "y": 250
+  },
+  {
+   "kare": 635,
+   "iz_kimligi": 7,
+   "arac_turu": "kamyon",
+   "x": 276,
+   "y": 310
+  },
+  {
+   "kare": 640,
+   "iz_kimligi": 7,
+   "arac_turu": "kamyon",
+   "x": 276,
+   "y": 370
+  },
+  {
+   "kare": 645,
+   "iz_kimligi": 7,
+   "arac_turu": "kamyon",
+   "x": 276,
+   "y": 430
+  },
+  {
+   "kare": 650,
+   "iz_kimligi": 7,
+   "arac_turu": "kamyon",
+   "x": 276,
+   "y": 490
+  },
+  {
+   "kare": 655,
+   "iz_kimligi": 7,
+   "arac_turu": "kamyon",
+   "x": 276,
+   "y": 550
+  },
+  {
+   "kare": 720,
+   "iz_kimligi": 8,
+   "arac_turu": "otomobil",
+   "x": 956,
+   "y": 250
+  },
+  {
+   "kare": 725,
+   "iz_kimligi": 8,
+   "arac_turu": "otomobil",
+   "x": 956,
+   "y": 310
+  },
+  {
+   "kare": 730,
+   "iz_kimligi": 8,
+   "arac_turu": "otomobil",
+   "x": 956,
+   "y": 370
+  },
+  {
+   "kare": 735,
+   "iz_kimligi": 8,
+   "arac_turu": "otomobil",
+   "x": 956,
+   "y": 430
+  },
+  {
+   "kare": 740,
+   "iz_kimligi": 8,
+   "arac_turu": "otomobil",
+   "x": 956,
+   "y": 490
+  },
+  {
+   "kare": 745,
+   "iz_kimligi": 8,
+   "arac_turu": "otomobil",
+   "x": 956,
+   "y": 550
+  },
+  {
+   "kare": 810,
+   "iz_kimligi": 9,
+   "arac_turu": "otomobil",
+   "x": 592,
+   "y": 610
+  },
+  {
+   "kare": 815,
+   "iz_kimligi": 9,
+   "arac_turu": "otomobil",
+   "x": 592,
+   "y": 550
+  },
+  {
+   "kare": 820,
+   "iz_kimligi": 9,
+   "arac_turu": "otomobil",
+   "x": 592,
+   "y": 490
+  },
+  {
+   "kare": 825,
+   "iz_kimligi": 9,
+   "arac_turu": "otomobil",
+   "x": 592,
+   "y": 430
+  },
+  {
+   "kare": 830,
+   "iz_kimligi": 9,
+   "arac_turu": "otomobil",
+   "x": 592,
+   "y": 370
+  },
+  {
+   "kare": 835,
+   "iz_kimligi": 9,
+   "arac_turu": "otomobil",
+   "x": 592,
+   "y": 310
+  },
+  {
+   "kare": 900,
+   "iz_kimligi": 10,
+   "arac_turu": "otomobil",
+   "x": 969,
+   "y": 250
+  },
+  {
+   "kare": 905,
+   "iz_kimligi": 10,
+   "arac_turu": "otomobil",
+   "x": 969,
+   "y": 310
+  },
+  {
+   "kare": 910,
+   "iz_kimligi": 10,
+   "arac_turu": "otomobil",
+   "x": 969,
+   "y": 370
+  },
+  {
+   "kare": 915,
+   "iz_kimligi": 10,
+   "arac_turu": "otomobil",
+   "x": 969,
+   "y": 430
+  },
+  {
+   "kare": 920,
+   "iz_kimligi": 10,
+   "arac_turu": "otomobil",
+   "x": 969,
+   "y": 490
+  },
+  {
+   "kare": 925,
+   "iz_kimligi": 10,
+   "arac_turu": "otomobil",
+   "x": 969,
+   "y": 550
+  },
+  {
+   "kare": 990,
+   "iz_kimligi": 11,
+   "arac_turu": "otomobil",
+   "x": 353,
+   "y": 250
+  },
+  {
+   "kare": 995,
+   "iz_kimligi": 11,
+   "arac_turu": "otomobil",
+   "x": 353,
+   "y": 310
+  },
+  {
+   "kare": 1000,
+   "iz_kimligi": 11,
+   "arac_turu": "otomobil",
+   "x": 353,
+   "y": 370
+  },
+  {
+   "kare": 1005,
+   "iz_kimligi": 11,
+   "arac_turu": "otomobil",
+   "x": 353,
+   "y": 430
+  },
+  {
+   "kare": 1010,
+   "iz_kimligi": 11,
+   "arac_turu": "otomobil",
+   "x": 353,
+   "y": 490
+  },
+  {
+   "kare": 1015,
+   "iz_kimligi": 11,
+   "arac_turu": "otomobil",
+   "x": 353,
+   "y": 550
+  },
+  {
+   "kare": 1080,
+   "iz_kimligi": 12,
+   "arac_turu": "kamyon",
+   "x": 226,
+   "y": 610
+  },
+  {
+   "kare": 1085,
+   "iz_kimligi": 12,
+   "arac_turu": "kamyon",
+   "x": 226,
+   "y": 550
+  },
+  {
+   "kare": 1090,
+   "iz_kimligi": 12,
+   "arac_turu": "kamyon",
+   "x": 226,
+   "y": 490
+  },
+  {
+   "kare": 1095,
+   "iz_kimligi": 12,
+   "arac_turu": "kamyon",
+   "x": 226,
+   "y": 430
+  },
+  {
+   "kare": 1100,
+   "iz_kimligi": 12,
+   "arac_turu": "kamyon",
+   "x": 226,
+   "y": 370
+  },
+  {
+   "kare": 1105,
+   "iz_kimligi": 12,
+   "arac_turu": "kamyon",
+   "x": 226,
+   "y": 310
+  },
+  {
+   "kare": 1170,
+   "iz_kimligi": 13,
+   "arac_turu": "otomobil",
+   "x": 201,
+   "y": 250
+  },
+  {
+   "kare": 1175,
+   "iz_kimligi": 13,
+   "arac_turu": "otomobil",
+   "x": 201,
+   "y": 310
+  },
+  {
+   "kare": 1180,
+   "iz_kimligi": 13,
+   "arac_turu": "otomobil",
+   "x": 201,
+   "y": 370
+  },
+  {
+   "kare": 1185,
+   "iz_kimligi": 13,
+   "arac_turu": "otomobil",
+   "x": 201,
+   "y": 430
+  },
+  {
+   "kare": 1190,
+   "iz_kimligi": 13,
+   "arac_turu": "otomobil",
+   "x": 201,
+   "y": 490
+  },
+  {
+   "kare": 1195,
+   "iz_kimligi": 13,
+   "arac_turu": "otomobil",
+   "x": 201,
+   "y": 550
+  },
+  {
+   "kare": 1260,
+   "iz_kimligi": 14,
+   "arac_turu": "motosiklet",
+   "x": 195,
+   "y": 250
+  },
+  {
+   "kare": 1265,
+   "iz_kimligi": 14,
+   "arac_turu": "motosiklet",
+   "x": 195,
+   "y": 310
+  },
+  {
+   "kare": 1270,
+   "iz_kimligi": 14,
+   "arac_turu": "motosiklet",
+   "x": 195,
+   "y": 370
+  },
+  {
+   "kare": 1275,
+   "iz_kimligi": 14,
+   "arac_turu": "motosiklet",
+   "x": 195,
+   "y": 430
+  },
+  {
+   "kare": 1280,
+   "iz_kimligi": 14,
+   "arac_turu": "motosiklet",
+   "x": 195,
+   "y": 490
+  },
+  {
+   "kare": 1285,
+   "iz_kimligi": 14,
+   "arac_turu": "motosiklet",
+   "x": 195,
+   "y": 550
+  },
+  {
+   "kare": 1350,
+   "iz_kimligi": 15,
+   "arac_turu": "otomobil",
+   "x": 372,
+   "y": 610
+  },
+  {
+   "kare": 1355,
+   "iz_kimligi": 15,
+   "arac_turu": "otomobil",
+   "x": 372,
+   "y": 550
+  },
+  {
+   "kare": 1360,
+   "iz_kimligi": 15,
+   "arac_turu": "otomobil",
+   "x": 372,
+   "y": 490
+  },
+  {
+   "kare": 1365,
+   "iz_kimligi": 15,
+   "arac_turu": "otomobil",
+   "x": 372,
+   "y": 430
+  },
+  {
+   "kare": 1370,
+   "iz_kimligi": 15,
+   "arac_turu": "otomobil",
+   "x": 372,
+   "y": 370
+  },
+  {
+   "kare": 1375,
+   "iz_kimligi": 15,
+   "arac_turu": "otomobil",
+   "x": 372,
+   "y": 310
+  },
+  {
+   "kare": 1440,
+   "iz_kimligi": 16,
+   "arac_turu": "otomobil",
+   "x": 958,
+   "y": 250
+  },
+  {
+   "kare": 1445,
+   "iz_kimligi": 16,
+   "arac_turu": "otomobil",
+   "x": 958,
+   "y": 310
+  },
+  {
+   "kare": 1450,
+   "iz_kimligi": 16,
+   "arac_turu": "otomobil",
+   "x": 958,
+   "y": 370
+  },
+  {
+   "kare": 1455,
+   "iz_kimligi": 16,
+   "arac_turu": "otomobil",
+   "x": 958,
+   "y": 430
+  },
+  {
+   "kare": 1460,
+   "iz_kimligi": 16,
+   "arac_turu": "otomobil",
+   "x": 958,
+   "y": 490
+  },
+  {
+   "kare": 1465,
+   "iz_kimligi": 16,
+   "arac_turu": "otomobil",
+   "x": 958,
+   "y": 550
+  },
+  {
+   "kare": 1530,
+   "iz_kimligi": 17,
+   "arac_turu": "otomobil",
+   "x": 341,
+   "y": 250
+  },
+  {
+   "kare": 1535,
+   "iz_kimligi": 17,
+   "arac_turu": "otomobil",
+   "x": 341,
+   "y": 310
+  },
+  {
+   "kare": 1540,
+   "iz_kimligi": 17,
+   "arac_turu": "otomobil",
+   "x": 341,
+   "y": 370
+  },
+  {
+   "kare": 1545,
+   "iz_kimligi": 17,
+   "arac_turu": "otomobil",
+   "x": 341,
+   "y": 430
+  },
+  {
+   "kare": 1550,
+   "iz_kimligi": 17,
+   "arac_turu": "otomobil",
+   "x": 341,
+   "y": 490
+  },
+  {
+   "kare": 1555,
+   "iz_kimligi": 17,
+   "arac_turu": "otomobil",
+   "x": 341,
+   "y": 550
+  },
+  {
+   "kare": 1620,
+   "iz_kimligi": 18,
+   "arac_turu": "otomobil",
+   "x": 470,
+   "y": 610
+  },
+  {
+   "kare": 1625,
+   "iz_kimligi": 18,
+   "arac_turu": "otomobil",
+   "x": 470,
+   "y": 550
+  },
+  {
+   "kare": 1630,
+   "iz_kimligi": 18,
+   "arac_turu": "otomobil",
+   "x": 470,
+   "y": 490
+  },
+  {
+   "kare": 1635,
+   "iz_kimligi": 18,
+   "arac_turu": "otomobil",
+   "x": 470,
+   "y": 430
+  },
+  {
+   "kare": 1640,
+   "iz_kimligi": 18,
+   "arac_turu": "otomobil",
+   "x": 470,
+   "y": 370
+  },
+  {
+   "kare": 1645,
+   "iz_kimligi": 18,
+   "arac_turu": "otomobil",
+   "x": 470,
+   "y": 310
+  },
+  {
+   "kare": 1710,
+   "iz_kimligi": 19,
+   "arac_turu": "otomobil",
+   "x": 484,
+   "y": 250
+  },
+  {
+   "kare": 1715,
+   "iz_kimligi": 19,
+   "arac_turu": "otomobil",
+   "x": 484,
+   "y": 310
+  },
+  {
+   "kare": 1720,
+   "iz_kimligi": 19,
+   "arac_turu": "otomobil",
+   "x": 484,
+   "y": 370
+  },
+  {
+   "kare": 1725,
+   "iz_kimligi": 19,
+   "arac_turu": "otomobil",
+   "x": 484,
+   "y": 430
+  },
+  {
+   "kare": 1730,
+   "iz_kimligi": 19,
+   "arac_turu": "otomobil",
+   "x": 484,
+   "y": 490
+  },
+  {
+   "kare": 1735,
+   "iz_kimligi": 19,
+   "arac_turu": "otomobil",
+   "x": 484,
+   "y": 550
+  },
+  {
+   "kare": 1800,
+   "iz_kimligi": 20,
+   "arac_turu": "motosiklet",
+   "x": 299,
+   "y": 250
+  },
+  {
+   "kare": 1805,
+   "iz_kimligi": 20,
+   "arac_turu": "motosiklet",
+   "x": 299,
+   "y": 310
+  },
+  {
+   "kare": 1810,
+   "iz_kimligi": 20,
+   "arac_turu": "motosiklet",
+   "x": 299,
+   "y": 370
+  },
+  {
+   "kare": 1815,
+   "iz_kimligi": 20,
+   "arac_turu": "motosiklet",
+   "x": 299,
+   "y": 430
+  },
+  {
+   "kare": 1820,
+   "iz_kimligi": 20,
+   "arac_turu": "motosiklet",
+   "x": 299,
+   "y": 490
+  },
+  {
+   "kare": 1825,
+   "iz_kimligi": 20,
+   "arac_turu": "motosiklet",
+   "x": 299,
+   "y": 550
+  },
+  {
+   "kare": 1890,
+   "iz_kimligi": 21,
+   "arac_turu": "otomobil",
+   "x": 228,
+   "y": 610
+  },
+  {
+   "kare": 1895,
+   "iz_kimligi": 21,
+   "arac_turu": "otomobil",
+   "x": 228,
+   "y": 550
+  },
+  {
+   "kare": 1900,
+   "iz_kimligi": 21,
+   "arac_turu": "otomobil",
+   "x": 228,
+   "y": 490
+  },
+  {
+   "kare": 1905,
+   "iz_kimligi": 21,
+   "arac_turu": "otomobil",
+   "x": 228,
+   "y": 430
+  },
+  {
+   "kare": 1910,
+   "iz_kimligi": 21,
+   "arac_turu": "otomobil",
+   "x": 228,
+   "y": 370
+  },
+  {
+   "kare": 1915,
+   "iz_kimligi": 21,
+   "arac_turu": "otomobil",
+   "x": 228,
+   "y": 310
+  },
+  {
+   "kare": 1980,
+   "iz_kimligi": 22,
+   "arac_turu": "otobus",
+   "x": 521,
+   "y": 250
+  },
+  {
+   "kare": 1985,
+   "iz_kimligi": 22,
+   "arac_turu": "otobus",
+   "x": 521,
+   "y": 310
+  },
+  {
+   "kare": 1990,
+   "iz_kimligi": 22,
+   "arac_turu": "otobus",
+   "x": 521,
+   "y": 370
+  },
+  {
+   "kare": 1995,
+   "iz_kimligi": 22,
+   "arac_turu": "otobus",
+   "x": 521,
+   "y": 430
+  },
+  {
+   "kare": 2000,
+   "iz_kimligi": 22,
+   "arac_turu": "otobus",
+   "x": 521,
+   "y": 490
+  },
+  {
+   "kare": 2005,
+   "iz_kimligi": 22,
+   "arac_turu": "otobus",
+   "x": 521,
+   "y": 550
+  },
+  {
+   "kare": 2070,
+   "iz_kimligi": 23,
+   "arac_turu": "otomobil",
+   "x": 975,
+   "y": 250
+  },
+  {
+   "kare": 2075,
+   "iz_kimligi": 23,
+   "arac_turu": "otomobil",
+   "x": 975,
+   "y": 310
+  },
+  {
+   "kare": 2080,
+   "iz_kimligi": 23,
+   "arac_turu": "otomobil",
+   "x": 975,
+   "y": 370
+  },
+  {
+   "kare": 2085,
+   "iz_kimligi": 23,
+   "arac_turu": "otomobil",
+   "x": 975,
+   "y": 430
+  },
+  {
+   "kare": 2090,
+   "iz_kimligi": 23,
+   "arac_turu": "otomobil",
+   "x": 975,
+   "y": 490
+  },
+  {
+   "kare": 2095,
+   "iz_kimligi": 23,
+   "arac_turu": "otomobil",
+   "x": 975,
+   "y": 550
+  },
+  {
+   "kare": 2160,
+   "iz_kimligi": 24,
+   "arac_turu": "otobus",
+   "x": 1053,
+   "y": 610
+  },
+  {
+   "kare": 2165,
+   "iz_kimligi": 24,
+   "arac_turu": "otobus",
+   "x": 1053,
+   "y": 550
+  },
+  {
+   "kare": 2170,
+   "iz_kimligi": 24,
+   "arac_turu": "otobus",
+   "x": 1053,
+   "y": 490
+  },
+  {
+   "kare": 2175,
+   "iz_kimligi": 24,
+   "arac_turu": "otobus",
+   "x": 1053,
+   "y": 430
+  },
+  {
+   "kare": 2180,
+   "iz_kimligi": 24,
+   "arac_turu": "otobus",
+   "x": 1053,
+   "y": 370
+  },
+  {
+   "kare": 2185,
+   "iz_kimligi": 24,
+   "arac_turu": "otobus",
+   "x": 1053,
+   "y": 310
+  },
+  {
+   "kare": 2250,
+   "iz_kimligi": 25,
+   "arac_turu": "otomobil",
+   "x": 840,
+   "y": 250
+  },
+  {
+   "kare": 2255,
+   "iz_kimligi": 25,
+   "arac_turu": "otomobil",
+   "x": 840,
+   "y": 310
+  },
+  {
+   "kare": 2260,
+   "iz_kimligi": 25,
+   "arac_turu": "otomobil",
+   "x": 840,
+   "y": 370
+  },
+  {
+   "kare": 2265,
+   "iz_kimligi": 25,
+   "arac_turu": "otomobil",
+   "x": 840,
+   "y": 430
+  },
+  {
+   "kare": 2270,
+   "iz_kimligi": 25,
+   "arac_turu": "otomobil",
+   "x": 840,
+   "y": 490
+  },
+  {
+   "kare": 2275,
+   "iz_kimligi": 25,
+   "arac_turu": "otomobil",
+   "x": 840,
+   "y": 550
+  },
+  {
+   "kare": 2340,
+   "iz_kimligi": 26,
+   "arac_turu": "otomobil",
+   "x": 608,
+   "y": 250
+  },
+  {
+   "kare": 2345,
+   "iz_kimligi": 26,
+   "arac_turu": "otomobil",
+   "x": 608,
+   "y": 310
+  },
+  {
+   "kare": 2350,
+   "iz_kimligi": 26,
+   "arac_turu": "otomobil",
+   "x": 608,
+   "y": 370
+  },
+  {
+   "kare": 2355,
+   "iz_kimligi": 26,
+   "arac_turu": "otomobil",
+   "x": 608,
+   "y": 430
+  },
+  {
+   "kare": 2360,
+   "iz_kimligi": 26,
+   "arac_turu": "otomobil",
+   "x": 608,
+   "y": 490
+  },
+  {
+   "kare": 2365,
+   "iz_kimligi": 26,
+   "arac_turu": "otomobil",
+   "x": 608,
+   "y": 550
+  },
+  {
+   "kare": 2430,
+   "iz_kimligi": 27,
+   "arac_turu": "otomobil",
+   "x": 599,
+   "y": 610
+  },
+  {
+   "kare": 2435,
+   "iz_kimligi": 27,
+   "arac_turu": "otomobil",
+   "x": 599,
+   "y": 550
+  },
+  {
+   "kare": 2440,
+   "iz_kimligi": 27,
+   "arac_turu": "otomobil",
+   "x": 599,
+   "y": 490
+  },
+  {
+   "kare": 2445,
+   "iz_kimligi": 27,
+   "arac_turu": "otomobil",
+   "x": 599,
+   "y": 430
+  },
+  {
+   "kare": 2450,
+   "iz_kimligi": 27,
+   "arac_turu": "otomobil",
+   "x": 599,
+   "y": 370
+  },
+  {
+   "kare": 2455,
+   "iz_kimligi": 27,
+   "arac_turu": "otomobil",
+   "x": 599,
+   "y": 310
+  },
+  {
+   "kare": 2520,
+   "iz_kimligi": 28,
+   "arac_turu": "motosiklet",
+   "x": 714,
+   "y": 250
+  },
+  {
+   "kare": 2525,
+   "iz_kimligi": 28,
+   "arac_turu": "motosiklet",
+   "x": 714,
+   "y": 310
+  },
+  {
+   "kare": 2530,
+   "iz_kimligi": 28,
+   "arac_turu": "motosiklet",
+   "x": 714,
+   "y": 370
+  },
+  {
+   "kare": 2535,
+   "iz_kimligi": 28,
+   "arac_turu": "motosiklet",
+   "x": 714,
+   "y": 430
+  },
+  {
+   "kare": 2540,
+   "iz_kimligi": 28,
+   "arac_turu": "motosiklet",
+   "x": 714,
+   "y": 490
+  },
+  {
+   "kare": 2545,
+   "iz_kimligi": 28,
+   "arac_turu": "motosiklet",
+   "x": 714,
+   "y": 550
+  },
+  {
+   "kare": 2610,
+   "iz_kimligi": 29,
+   "arac_turu": "otomobil",
+   "x": 1113,
+   "y": 250
+  },
+  {
+   "kare": 2615,
+   "iz_kimligi": 29,
+   "arac_turu": "otomobil",
+   "x": 1113,
+   "y": 310
+  },
+  {
+   "kare": 2620,
+   "iz_kimligi": 29,
+   "arac_turu": "otomobil",
+   "x": 1113,
+   "y": 370
+  },
+  {
+   "kare": 2625,
+   "iz_kimligi": 29,
+   "arac_turu": "otomobil",
+   "x": 1113,
+   "y": 430
+  },
+  {
+   "kare": 2630,
+   "iz_kimligi": 29,
+   "arac_turu": "otomobil",
+   "x": 1113,
+   "y": 490
+  },
+  {
+   "kare": 2635,
+   "iz_kimligi": 29,
+   "arac_turu": "otomobil",
+   "x": 1113,
+   "y": 550
+  },
+  {
+   "kare": 2700,
+   "iz_kimligi": 30,
+   "arac_turu": "otomobil",
+   "x": 1019,
+   "y": 610
+  },
+  {
+   "kare": 2705,
+   "iz_kimligi": 30,
+   "arac_turu": "otomobil",
+   "x": 1019,
+   "y": 550
+  },
+  {
+   "kare": 2710,
+   "iz_kimligi": 30,
+   "arac_turu": "otomobil",
+   "x": 1019,
+   "y": 490
+  },
+  {
+   "kare": 2715,
+   "iz_kimligi": 30,
+   "arac_turu": "otomobil",
+   "x": 1019,
+   "y": 430
+  },
+  {
+   "kare": 2720,
+   "iz_kimligi": 30,
+   "arac_turu": "otomobil",
+   "x": 1019,
+   "y": 370
+  },
+  {
+   "kare": 2725,
+   "iz_kimligi": 30,
+   "arac_turu": "otomobil",
+   "x": 1019,
+   "y": 310
+  },
+  {
+   "kare": 2790,
+   "iz_kimligi": 31,
+   "arac_turu": "otomobil",
+   "x": 249,
+   "y": 250
+  },
+  {
+   "kare": 2795,
+   "iz_kimligi": 31,
+   "arac_turu": "otomobil",
+   "x": 249,
+   "y": 310
+  },
+  {
+   "kare": 2800,
+   "iz_kimligi": 31,
+   "arac_turu": "otomobil",
+   "x": 249,
+   "y": 370
+  },
+  {
+   "kare": 2805,
+   "iz_kimligi": 31,
+   "arac_turu": "otomobil",
+   "x": 249,
+   "y": 430
+  },
+  {
+   "kare": 2810,
+   "iz_kimligi": 31,
+   "arac_turu": "otomobil",
+   "x": 249,
+   "y": 490
+  },
+  {
+   "kare": 2815,
+   "iz_kimligi": 31,
+   "arac_turu": "otomobil",
+   "x": 249,
+   "y": 550
+  },
+  {
+   "kare": 2880,
+   "iz_kimligi": 32,
+   "arac_turu": "kamyon",
+   "x": 1148,
+   "y": 250
+  },
+  {
+   "kare": 2885,
+   "iz_kimligi": 32,
+   "arac_turu": "kamyon",
+   "x": 1148,
+   "y": 310
+  },
+  {
+   "kare": 2890,
+   "iz_kimligi": 32,
+   "arac_turu": "kamyon",
+   "x": 1148,
+   "y": 370
+  },
+  {
+   "kare": 2895,
+   "iz_kimligi": 32,
+   "arac_turu": "kamyon",
+   "x": 1148,
+   "y": 430
+  },
+  {
+   "kare": 2900,
+   "iz_kimligi": 32,
+   "arac_turu": "kamyon",
+   "x": 1148,
+   "y": 490
+  },
+  {
+   "kare": 2905,
+   "iz_kimligi": 32,
+   "arac_turu": "kamyon",
+   "x": 1148,
+   "y": 550
+  },
+  {
+   "kare": 2970,
+   "iz_kimligi": 33,
+   "arac_turu": "otomobil",
+   "x": 437,
+   "y": 610
+  },
+  {
+   "kare": 2975,
+   "iz_kimligi": 33,
+   "arac_turu": "otomobil",
+   "x": 437,
+   "y": 550
+  },
+  {
+   "kare": 2980,
+   "iz_kimligi": 33,
+   "arac_turu": "otomobil",
+   "x": 437,
+   "y": 490
+  },
+  {
+   "kare": 2985,
+   "iz_kimligi": 33,
+   "arac_turu": "otomobil",
+   "x": 437,
+   "y": 430
+  },
+  {
+   "kare": 2990,
+   "iz_kimligi": 33,
+   "arac_turu": "otomobil",
+   "x": 437,
+   "y": 370
+  },
+  {
+   "kare": 2995,
+   "iz_kimligi": 33,
+   "arac_turu": "otomobil",
+   "x": 437,
+   "y": 310
+  },
+  {
+   "kare": 3060,
+   "iz_kimligi": 34,
+   "arac_turu": "otobus",
+   "x": 411,
+   "y": 250
+  },
+  {
+   "kare": 3065,
+   "iz_kimligi": 34,
+   "arac_turu": "otobus",
+   "x": 411,
+   "y": 310
+  },
+  {
+   "kare": 3070,
+   "iz_kimligi": 34,
+   "arac_turu": "otobus",
+   "x": 411,
+   "y": 370
+  },
+  {
+   "kare": 3075,
+   "iz_kimligi": 34,
+   "arac_turu": "otobus",
+   "x": 411,
+   "y": 430
+  },
+  {
+   "kare": 3080,
+   "iz_kimligi": 34,
+   "arac_turu": "otobus",
+   "x": 411,
+   "y": 490
+  },
+  {
+   "kare": 3085,
+   "iz_kimligi": 34,
+   "arac_turu": "otobus",
+   "x": 411,
+   "y": 550
+  },
+  {
+   "kare": 3150,
+   "iz_kimligi": 35,
+   "arac_turu": "otomobil",
+   "x": 963,
+   "y": 250
+  },
+  {
+   "kare": 3155,
+   "iz_kimligi": 35,
+   "arac_turu": "otomobil",
+   "x": 963,
+   "y": 310
+  },
+  {
+   "kare": 3160,
+   "iz_kimligi": 35,
+   "arac_turu": "otomobil",
+   "x": 963,
+   "y": 370
+  },
+  {
+   "kare": 3165,
+   "iz_kimligi": 35,
+   "arac_turu": "otomobil",
+   "x": 963,
+   "y": 430
+  },
+  {
+   "kare": 3170,
+   "iz_kimligi": 35,
+   "arac_turu": "otomobil",
+   "x": 963,
+   "y": 490
+  },
+  {
+   "kare": 3175,
+   "iz_kimligi": 35,
+   "arac_turu": "otomobil",
+   "x": 963,
+   "y": 550
+  },
+  {
+   "kare": 3240,
+   "iz_kimligi": 36,
+   "arac_turu": "motosiklet",
+   "x": 258,
+   "y": 610
+  },
+  {
+   "kare": 3245,
+   "iz_kimligi": 36,
+   "arac_turu": "motosiklet",
+   "x": 258,
+   "y": 550
+  },
+  {
+   "kare": 3250,
+   "iz_kimligi": 36,
+   "arac_turu": "motosiklet",
+   "x": 258,
+   "y": 490
+  },
+  {
+   "kare": 3255,
+   "iz_kimligi": 36,
+   "arac_turu": "motosiklet",
+   "x": 258,
+   "y": 430
+  },
+  {
+   "kare": 3260,
+   "iz_kimligi": 36,
+   "arac_turu": "motosiklet",
+   "x": 258,
+   "y": 370
+  },
+  {
+   "kare": 3265,
+   "iz_kimligi": 36,
+   "arac_turu": "motosiklet",
+   "x": 258,
+   "y": 310
+  },
+  {
+   "kare": 3330,
+   "iz_kimligi": 37,
+   "arac_turu": "otomobil",
+   "x": 742,
+   "y": 250
+  },
+  {
+   "kare": 3335,
+   "iz_kimligi": 37,
+   "arac_turu": "otomobil",
+   "x": 742,
+   "y": 310
+  },
+  {
+   "kare": 3340,
+   "iz_kimligi": 37,
+   "arac_turu": "otomobil",
+   "x": 742,
+   "y": 370
+  },
+  {
+   "kare": 3345,
+   "iz_kimligi": 37,
+   "arac_turu": "otomobil",
+   "x": 742,
+   "y": 430
+  },
+  {
+   "kare": 3350,
+   "iz_kimligi": 37,
+   "arac_turu": "otomobil",
+   "x": 742,
+   "y": 490
+  },
+  {
+   "kare": 3355,
+   "iz_kimligi": 37,
+   "arac_turu": "otomobil",
+   "x": 742,
+   "y": 550
+  },
+  {
+   "kare": 3420,
+   "iz_kimligi": 38,
+   "arac_turu": "otobus",
+   "x": 817,
+   "y": 250
+  },
+  {
+   "kare": 3425,
+   "iz_kimligi": 38,
+   "arac_turu": "otobus",
+   "x": 817,
+   "y": 310
+  },
+  {
+   "kare": 3430,
+   "iz_kimligi": 38,
+   "arac_turu": "otobus",
+   "x": 817,
+   "y": 370
+  },
+  {
+   "kare": 3435,
+   "iz_kimligi": 38,
+   "arac_turu": "otobus",
+   "x": 817,
+   "y": 430
+  },
+  {
+   "kare": 3440,
+   "iz_kimligi": 38,
+   "arac_turu": "otobus",
+   "x": 817,
+   "y": 490
+  },
+  {
+   "kare": 3445,
+   "iz_kimligi": 38,
+   "arac_turu": "otobus",
+   "x": 817,
+   "y": 550
+  },
+  {
+   "kare": 3510,
+   "iz_kimligi": 39,
+   "arac_turu": "otomobil",
+   "x": 1034,
+   "y": 610
+  },
+  {
+   "kare": 3515,
+   "iz_kimligi": 39,
+   "arac_turu": "otomobil",
+   "x": 1034,
+   "y": 550
+  },
+  {
+   "kare": 3520,
+   "iz_kimligi": 39,
+   "arac_turu": "otomobil",
+   "x": 1034,
+   "y": 490
+  },
+  {
+   "kare": 3525,
+   "iz_kimligi": 39,
+   "arac_turu": "otomobil",
+   "x": 1034,
+   "y": 430
+  },
+  {
+   "kare": 3530,
+   "iz_kimligi": 39,
+   "arac_turu": "otomobil",
+   "x": 1034,
+   "y": 370
+  },
+  {
+   "kare": 3535,
+   "iz_kimligi": 39,
+   "arac_turu": "otomobil",
+   "x": 1034,
+   "y": 310
+  },
+  {
+   "kare": 3600,
+   "iz_kimligi": 40,
+   "arac_turu": "otomobil",
+   "x": 291,
+   "y": 250
+  },
+  {
+   "kare": 3605,
+   "iz_kimligi": 40,
+   "arac_turu": "otomobil",
+   "x": 291,
+   "y": 310
+  },
+  {
+   "kare": 3610,
+   "iz_kimligi": 40,
+   "arac_turu": "otomobil",
+   "x": 291,
+   "y": 370
+  },
+  {
+   "kare": 3615,
+   "iz_kimligi": 40,
+   "arac_turu": "otomobil",
+   "x": 291,
+   "y": 430
+  },
+  {
+   "kare": 3620,
+   "iz_kimligi": 40,
+   "arac_turu": "otomobil",
+   "x": 291,
+   "y": 490
+  },
+  {
+   "kare": 3625,
+   "iz_kimligi": 40,
+   "arac_turu": "otomobil",
+   "x": 291,
+   "y": 550
+  }
+ ]
+}

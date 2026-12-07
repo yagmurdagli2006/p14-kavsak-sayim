@@ -1,0 +1,55 @@
+{
+ "baslangic_zamani": "2026-12-24T10:00:00+03:00",
+ "fps": 25,
+ "izler": [
+  {
+   "kare": 0,
+   "iz_kimligi": 3,
+   "arac_turu": "kamyon",
+   "x": 500,
+   "y": 300
+  },
+  {
+   "kare": 5,
+   "iz_kimligi": 3,
+   "arac_turu": "kamyon",
+   "x": 500,
+   "y": 410
+  },
+  {
+   "kare": 10,
+   "iz_kimligi": 3,
+   "arac_turu": "kamyon",
+   "x": 500,
+   "y": 390
+  },
+  {
+   "kare": 15,
+   "iz_kimligi": 3,
+   "arac_turu": "kamyon",
+   "x": 500,
+   "y": 410
+  },
+  {
+   "kare": 20,
+   "iz_kimligi": 3,
+   "arac_turu": "kamyon",
+   "x": 500,
+   "y": 390
+  },
+  {
+   "kare": 25,
+   "iz_kimligi": 3,
+   "arac_turu": "kamyon",
+   "x": 500,
+   "y": 420
+  },
+  {
+   "kare": 30,
+   "iz_kimligi": 3,
+   "arac_turu": "kamyon",
+   "x": 500,
+   "y": 500
+  }
+ ]
+}

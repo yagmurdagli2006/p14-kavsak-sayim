@@ -1,0 +1,41 @@
+{
+ "baslangic_zamani": "2026-12-24T10:00:00+03:00",
+ "fps": 25,
+ "izler": [
+  {
+   "kare": 0,
+   "iz_kimligi": 1,
+   "arac_turu": "otomobil",
+   "x": 640,
+   "y": 300
+  },
+  {
+   "kare": 5,
+   "iz_kimligi": 1,
+   "arac_turu": "otomobil",
+   "x": 640,
+   "y": 350
+  },
+  {
+   "kare": 10,
+   "iz_kimligi": 1,
+   "arac_turu": "otomobil",
+   "x": 640,
+   "y": 390
+  },
+  {
+   "kare": 15,
+   "iz_kimligi": 1,
+   "arac_turu": "otomobil",
+   "x": 640,
+   "y": 420
+  },
+  {
+   "kare": 20,
+   "iz_kimligi": 1,
+   "arac_turu": "otomobil",
+   "x": 640,
+   "y": 480
+  }
+ ]
+}
