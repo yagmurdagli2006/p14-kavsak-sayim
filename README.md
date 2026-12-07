@@ -242,6 +242,7 @@ Bütün ana akışları ve hata kodlarını gösteren betik: `bash demo/demo.sh 
 * **Worker kapalıyken:** İş Redis kuyruğunda bekler (AOF açık). Worker açılınca iş kendiliğinden tamamlanır. Worker açılışta `isleniyor`da kalmış (çökmüş) işleri yeniden kuyruğa ekler.
 * **Redis kapalıyken:** `/saglik` **503** döner. Rapor önbelleksiz hesaplanır (`X-Cache: MISS`). Giriş denemesi sayacı geçici olarak süreç belleğinde tutulur. Yükleme kabul edilir ve analiz veritabanına `kuyrukta` olarak yazılır. Worker'daki uzlaştırma döngüsü, Redis açılınca bu analizi kuyruğa ekler. Hiçbir uç nokta 500 dönmez.
 * **Web süreci ölürse:** `restart: always` ile konteyner kendiliğinden yeniden başlar. Nginx, Docker DNS'ini 10 sn'de bir yeniden çözer.
+  Linux sunucuda test: `sudo kill -9 $(docker inspect -f '{{.State.Pid}}' $(docker compose ps -q web))`. Windows/macOS'ta Docker Desktop süreçleri bir sanal makinede çalıştırır; aynı test şöyle yapılır: `docker run --rm --privileged --pid=host --entrypoint kill redis:7-alpine -9 <PID>`. (`docker kill` kullanmayın; Docker onu elle durdurma sayar.)
 * **Veriler** adlandırılmış volume'lardadır: `pg_veri`, `redis_veri`, `medya`. `docker compose down` (-v olmadan) verileri silmez.
 
 ---
