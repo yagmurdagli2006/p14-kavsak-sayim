@@ -289,6 +289,16 @@ Aynı sayfanın **Variables** sekmesine `SUNUCU_HAZIR` = `true` ekleyin. Bu değ
 
 **CD akışı** (`.github/workflows/deploy.yml`): main'e push ya da PR merge edildiğinde testler çalışır. Sonra web ve vision imajları `ghcr.io/<kullanici>/kavsak-web:<commit SHA>` etiketiyle GHCR'ye gönderilir. Ardından SSH ile sunucuda `bash deploy.sh <SHA>` çalışır. Bu betik `.env`'deki `IMAGE_TAG`'ı yeni SHA yapar, imajları çeker ve servisleri yeniden başlatır. `/saglik` yanıtındaki `surum` yeni SHA'yı gösterir.
 
+### 9.2.1 Yerel sunucu (kendi bilgisayarında, self-hosted runner)
+
+İnternete açık bir sunucu yoksa sistem bir bilgisayarda (Windows + Docker Desktop) çalıştırılabilir; yayın testinde sunucu adresi HTTP ile çağrılır.
+
+1. Depoyu klonlayın ve `.env`'e `WEB_IMAGE=ghcr.io/<kullanici>/kavsak-web`, `VISION_IMAGE=ghcr.io/<kullanici>/kavsak-vision` ekleyin, `docker compose up -d --build`.
+2. GitHub → Settings → Actions → Runners → **New self-hosted runner** sayfasındaki komutlarla runner'ı kurun ve `run.cmd` ile çalıştırın.
+3. Settings → Secrets and variables → Actions → **Variables**: `YEREL_SUNUCU` = `true` (depo `Belgeler\p14-kavsak-sayim` dışındaysa `DEPO_DIZINI` de ekleyin).
+
+main'e her push'ta `dagit-yerel` işi bu bilgisayarda `bash deploy.sh <SHA>` çalıştırır.
+
 ### 9.3 Önceki sürüme dönüş
 
 ```bash
